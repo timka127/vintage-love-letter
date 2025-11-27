@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Beloved - Вечная любовь</title>
+    <style>
+        /* Глобальные стили и переменные */
+        :root {
+            --parchment: #f5e9d7;
+            --sepia: #704214;
+            --vintage-pink: #e8c4c4;
+            --dusty-rose: #d2a3a3;
+            --aged-paper: #f2e8d5;
+            --ink-color: #3a2c2c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--aged-paper);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23704214" d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 12h.01L7.8 14.39c-.64.64-1.49.99-2.4.99-1.87 0-3.39-1.51-3.39-3.38S3.53 8.62 5.4 8.62c.91 0 1.76.35 2.44 1.03l1.13 1 1.51-1.34L9.4 8.2C8.42 7.23 7.06 6.62 5.6 6.62 2.72 6.62.4 8.94.4 11.82s2.32 5.2 5.2 5.2c1.44 0 2.8-.56 3.77-1.53l2.85-2.85.01.01L13.52 13h-.01l2.69-2.39c.64-.64 1.49-.99 2.4-.99 1.87 0 3.39 1.51 3.39 3.38s-1.52 3.38-3.39 3.38c-.9 0-1.76-.35-2.44-1.03l-1.14-1.01-1.51 1.34 1.27 1.12c1.02 1.01 2.37 1.57 3.82 1.57 2.88 0 5.2-2.32 5.2-5.2s-2.32-5.2-5.2-5.2z"/></svg>'), auto;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes writing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes candleFlicker {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Страница 1: Конверт */
+        .envelope-page {
+            background: linear-gradient(135deg, var(--parchment) 0%, #e8dfca 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .desk {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(120, 80, 50, 0.1) 2%, transparent 2.5%),
+                radial-gradient(circle at 80% 20%, rgba(120, 80, 50, 0.1) 2%, transparent 2.5%);
+            background-size: 100px 100px;
+        }
+
+        .wood-grain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, 
+                    transparent 95%, 
+                    rgba(120, 80, 50, 0.1) 100%),
+                linear-gradient(0deg, 
+                    transparent 95%, 
+                    rgba(120, 80, 50, 0.1) 100%);
+            background-size: 50px 50px;
+        }
+
+        .envelope-container {
+            position: relative;
+            z-index: 10;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .envelope {
+            width: 400px;
+            height: 280px;
+            background: linear-gradient(135deg, var(--vintage-pink) 0%, var(--dusty-rose) 100%);
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 
+                0 10px 30px rgba(0,0,0,0.2),
+                inset 0 1px 0 rgba(255,255,255,0.4);
+            transform-style: preserve-3d;
+            transition: all 1s ease;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -140px;
+            left: 0;
+            width: 400px;
+            height: 140px;
+            background: linear-gradient(135deg, var(--vintage-pink) 0%, #d8b2b2 100%);
+            border-radius: 8px 8px 0 0;
+            clip-path: polygon(0 100%, 50% 0, 100% 100%);
+            transform-origin: top;
+            transition: transform 1.5s ease;
+            z-index: 2;
+        }
+
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .wax-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #c23b3b, #8b0000);
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 20;
+            box-shadow: 
+                0 4px 8px rgba(0,0,0,0.3),
+                inset 2px 2px 4px rgba(255,255,255,0.2);
+            transition: all 0.5s ease;
+            animation: candleFlicker 2s ease-in-out infinite;
+        }
+
+        .wax-seal::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+        }
+
+        .wax-seal.cracked {
+            animation: none;
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 
+                0 0 20px rgba(194, 59, 59, 0.5),
+                4px 4px 8px rgba(0,0,0,0.4);
+        }
+
+        .crack {
+            position: absolute;
+            width: 2px;
+            height: 30px;
+            background: linear-gradient(to bottom, transparent, #fff, transparent);
+            top: 15px;
+            left: 29px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .wax-seal.cracked .crack {
+            opacity: 1;
+        }
+
+        .seal-initials {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Playlist Script', cursive;
+            font-size: 24px;
+            color: rgba(255,255,255,0.8);
+            font-weight: bold;
+        }
+
+        .envelope-address {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            color: var(--sepia);
+            z-index: 1;
+        }
+
+        .to-name {
+            font-size: 28px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+
+        .from-name {
+            font-size: 20px;
+            opacity: 0.7;
+        }
+
+        .candle {
+            position: absolute;
+            bottom: 50px;
+            right: 100px;
+            width: 20px;
+            height: 60px;
+            background: linear-gradient(to right, #ddd, #fff, #ddd);
+            border-radius: 10px;
+            animation: candleFlicker 3s ease-in-out infinite;
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, #ffa500, #ff4500);
+            border-radius: 50% 50% 20% 20%;
+            filter: blur(1px);
+        }
+
+        .feather {
+            position: absolute;
+            bottom: 80px;
+            left: 100px;
+            width: 40px;
+            height: 60px;
+            background: linear-gradient(45deg, #fff, #ddd);
+            clip-path: path('M20,0 C25,10 35,15 20,30 C15,25 5,20 20,0 Z');
+            transform: rotate(15deg);
+            opacity: 0.8;
+        }
+
+        /* Страница 2: Первое свидание */
+        .memory-page {
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(210, 163, 163, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(210, 163, 163, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, var(--parchment) 0%, #f0e6d2 100%);
+            min-height: 100vh;
+            padding: 80px 40px;
+            position: relative;
+        }
+
+        .old-photo {
+            width: 400px;
+            height: 500px;
+            margin: 0 auto 60px;
+            position: relative;
+            background: var(--aged-paper);
+            border: 15px solid #fff;
+            border-bottom: 40px solid #fff;
+            box-shadow: 
+                0 15px 40px rgba(0,0,0,0.3),
+                inset 0 0 50px rgba(0,0,0,0.1);
+            transform: rotate(-2deg);
+            animation: fadeIn 2s ease-out;
+        }
+
+        .photo-frame {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -25px;
+            border: 2px solid var(--sepia);
+            pointer-events: none;
+        }
+
+        .photo-content {
+            width: 100%;
+            height: 100%;
+            background: 
+                linear-gradient(45deg, transparent 48%, rgba(210, 163, 163, 0.1) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(210, 163, 163, 0.1) 50%, transparent 52%);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Playlist Script', cursive;
+            font-size: 32px;
+            color: var(--sepia);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .memory-text {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--aged-paper);
+            padding: 40px;
+            border: 1px solid rgba(120, 80, 50, 0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            animation: fadeIn 2s ease-out 0.5s both;
+        }
+
+        .memory-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(90deg, transparent 98%, rgba(120, 80, 50, 0.1) 100%),
+                linear-gradient(0deg, transparent 98%, rgba(120, 80, 50, 0.1) 100%);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        .handwriting {
+            font-family: 'Great Vibes', cursive;
+            font-size: 24px;
+            line-height: 1.6;
+            color: var(--ink-color);
+            text-align: justify;
+        }
+
+        .ink-blot {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, rgba(58, 44, 44, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -20px;
+            right: -20px;
+            transform: rotate(45deg);
+        }
+
+        /* Дополнительные элементы для остальных страниц */
+        .love-page, .future-page, .eternity-page {
+            min-height: 100vh;
+            padding: 80px 40px;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(210, 163, 163, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(210, 163, 163, 0.05) 0%, transparent 50%),
+                linear-gradient(135deg, var(--parchment) 0%, #f0e6d2 100%);
+            position: relative;
+        }
+
+        .vintage-frame {
+            width: 500px;
+            height: 400px;
+            margin: 40px auto;
+            border: 20px solid #8b4513;
+            background: #fff;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.3),
+                inset 0 0 30px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .frame-ornament {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: var(--sepia);
+            border-radius: 50%;
+            top: -25px;
+            left: -25px;
+        }
+
+        .secret-candle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 15px;
+            height: 40px;
+            background: linear-gradient(to right, #ccc, #eee, #ccc);
+            border-radius: 7px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .secret-candle:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .secret-candle::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 12px;
+            background: #ff6b00;
+            border-radius: 50% 50% 20% 20%;
+            filter: blur(0.5px);
+            transition: all 0.3s ease;
+        }
+
+        .secret-candle.lit::before {
+            background: radial-gradient(ellipse at center, #ffa500, #ff4500);
+            filter: blur(1px);
+            box-shadow: 0 0 10px #ff4500;
+        }
+
+        .secret-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--aged-paper);
+            padding: 30px;
+            border: 2px solid var(--sepia);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 1001;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.5s ease;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .secret-message.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .page-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .nav-btn {
+            pointer-events: all;
+            background: var(--sepia);
+            color: var(--parchment);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .nav-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* Аудио контролы */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .music-btn {
+            background: var(--sepia);
+            color: var(--parchment);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+
+        .music-btn:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Playlist+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Страница 1: Конверт -->
+    <section class="envelope-page" id="page1">
+        <div class="desk"></div>
+        <div class="wood-grain"></div>
+        
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="wax-seal" id="waxSeal">
+                    <div class="crack"></div>
+                    <div class="seal-initials">V&A</div>
+                </div>
+                <div class="envelope-address">
+                    <div class="to-name">Моей самой дорогой Анне</div>
+                    <div class="from-name">От твоего Виктора</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="candle"></div>
+        <div class="feather"></div>
+    </section>
+
+    <!-- Страница 2: Первое свидание -->
+    <section class="memory-page" id="page2" style="display: none;">
+        <div class="old-photo">
+            <div class="photo-frame"></div>
+            <div class="photo-content">
+                То незабываемое вечернее свидание<br>в старом парке...
+            </div>
+        </div>
+
+        <div class="memory-text">
+            <div class="handwriting">
+                "Моё любимое [Имя],<br><br>
+                Я часто возвращаюсь в памяти к тому дню, когда всё началось... Помнишь тот вечер в старом парке, когда дождь только что закончился, и весь мир пах свежестью? Мы шли по блестящим мокрым дорожкам, и твоя рука была такой тёплой в моей... Я тогда ещё не знал, что в мою жизнь вошло самое большое чудо. Твой смех был самой прекрасной мелодией, которую я когда-либо слышал..."
+            </div>
+            <div class="ink-blot"></div>
+        </div>
+    </section>
+
+    <!-- Страница 3: Ты - мой свет -->
+    <section class="love-page" id="page3" style="display: none;">
+        <div class="vintage-frame">
+            <div class="frame-ornament"></div>
+            <!-- Здесь будет ваше фото -->
+            <div style="width:100%;height:100%;display:flex;justify-content:center;align-items:center;font-family:'Great Vibes',cursive;font-size:24px;color:var(--sepia);">
+                Наше самое счастливое фото
+            </div>
+        </div>
+        
+        <div class="memory-text" style="max-width:700px;">
+            <div class="handwriting">
+                "С тех пор каждый мой день озарён тобой. Ты — не просто человек в моей жизни. Ты — сама жизнь, её смысл и её дыхание.<br><br>
+                В тебе я нашёл всё: мой дом, моё убежище, мой нескончаемый источник радости. Твоя доброта делает мир лучше, твой ум восхищает меня, а твоя душа — единственное место, где моё сердце чувствует себя абсолютно спокойно.<br><br>
+                Ты самый ценный и единственный человек в моей жизни. Я безумно, без памяти, бесконечно тебя люблю."
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница 4: Наше будущее -->
+    <section class="future-page" id="page4" style="display: none;">
+        <div style="max-width:800px;margin:0 auto;text-align:center;">
+            <div style="font-family:'Playlist Script',cursive;font-size:48px;color:var(--sepia);margin-bottom:40px;">
+                Наша дорога в вечность
+            </div>
+            
+            <div class="memory-text" style="margin-bottom:40px;">
+                <div class="handwriting">
+                    "Я не знаю, что ждёт нас впереди. Но я знаю одно: я хочу идти по этому пути только с тобой. Я смотрю в будущее и вижу там нас — вместе, смеющихся над теми же шутками, поддерживающих друг друга в трудные времена и открывающих этот мир заново.<br><br>
+                    Я обещаю быть рядом. Я обещаю ценить каждую секунду, подаренную мне с тобой. Я обещаю любить тебя сильнее с каждым новым рассветом."
+                </div>
+            </div>
+
+            <div style="width:600px;height:300px;margin:0 auto;background:linear-gradient(45deg, var(--parchment), #e8dfca);border:2px solid var(--sepia);position:relative;overflow:hidden;">
+                <!-- Стилизованная карта -->
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle at 30% 70%, transparent 50%, rgba(120,80,50,0.1) 100%);"></div>
+                <div style="position:absolute;bottom:40%;left:20%;font-family:'Great Vibes',cursive;font-size:24px;color:var(--sepia);transform:rotate(-10deg);">
+                    Начало
+                </div>
+                <div style="position:absolute;top:30%;right:25%;font-family:'Great Vibes',cursive;font-size:24px;color:var(--sepia);transform:rotate(5deg);">
+                    Вечность
+                </div>
+                <div style="position:absolute;top:50%;left:30%;width:40%;height:2px;background:var(--sepia);transform:rotate(5deg);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница 5: Заключение -->
+    <section class="eternity-page" id="page5" style="display: none;">
+        <div style="max-width:600px;margin:100px auto;text-align:center;position:relative;">
+            <div class="memory-text" style="margin-bottom:60px;">
+                <div class="handwriting">
+                    "Эта любовь — величайший дар моей жизни.<br><br>
+                    С тобой и только с тобой.<br><br>
+                    Всегда и навсегда,"
+                </div>
+            </div>
+
+            <div style="font-family:'Great Vibes',cursive;font-size:36px;color:var(--sepia);margin-bottom:80px;">
+                Твой Виктор
+            </div>
+
+            <div style="position:relative;display:inline-block;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--sepia);opacity:0.6;margin-top:40px;">
+                    P.S. Наведи на свечу
+                </div>
+            </div>
+
+            <!-- Секретная монограмма -->
+            <div style="position:absolute;bottom:-50px;left:50%;transform:translateX(-50%);width:100px;height:100px;background:radial-gradient(circle, transparent 30%, rgba(120,80,50,0.1) 100%);">
+                <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playlist Script',cursive;font-size:48px;color:var(--sepia);opacity:0.3;">
+                    V&A
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Навигация -->
+    <div class="page-nav">
+        <button class="nav-btn prev-btn" onclick="changePage(-1)">‹</button>
+        <button class="nav-btn next-btn" onclick="changePage(1)">›</button>
+    </div>
+
+    <!-- Секретный элемент -->
+    <div class="secret-candle" id="secretCandle"></div>
+    <div class="secret-message" id="secretMessage">
+        <div style="font-family:'Great Vibes',cursive;font-size:24px;color:var(--sepia);margin-bottom:20px;">
+            Наше секретное место...
+        </div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:16px;color:var(--ink-color);">
+            Помнишь ту старую скамейку в парке, где мы впервые признались друг другу в любви? Я бы хотел вернуться туда с тобой снова...
+        </div>
+    </div>
+
+    <!-- Аудио контролы -->
+    <div class="audio-controls">
+        <button class="music-btn" id="musicToggle">♪</button>
+    </div>
+
+    <!-- Аудио элемент -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.codepen.io/1468070/gentle-piano.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Сложная логика управления страницами и анимациями
+        class VintageLoveWebsite {
+            constructor() {
+                this.currentPage = 1;
+                this.totalPages = 5;
+                this.isMusicPlaying = false;
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.showPage(1);
+                this.createFloatingParticles();
+            }
+
+            bindEvents() {
+                // Открытие конверта
+                document.getElementById('waxSeal').addEventListener('click', () => {
+                    this.openEnvelope();
+                });
+
+                // Секретная свеча
+                const secretCandle = document.getElementById('secretCandle');
+                const secretMessage = document.getElementById('secretMessage');
+
+                secretCandle.addEventListener('mouseenter', () => {
+                    secretCandle.classList.add('lit');
+                    setTimeout(() => {
+                        secretMessage.classList.add('show');
+                    }, 500);
+                });
+
+                secretCandle.addEventListener('mouseleave', () => {
+                    secretCandle.classList.remove('lit');
+                    secretMessage.classList.remove('show');
+                });
+
+                // Управление музыкой
+                document.getElementById('musicToggle').addEventListener('click', () => {
+                    this.toggleMusic();
+                });
+
+                // Навигация клавишами
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'ArrowLeft') this.changePage(-1);
+                    if (e.key === 'ArrowRight') this.changePage(1);
+                });
+            }
+
+            openEnvelope() {
+                const seal = document.getElementById('waxSeal');
+                const envelope = document.querySelector('.envelope');
+                
+                seal.classList.add('cracked');
+                
+                setTimeout(() => {
+                    envelope.classList.add('open');
+                }, 800);
+
+                setTimeout(() => {
+                    this.showPage(2);
+                }, 2000);
+            }
+
+            showPage(pageNumber) {
+                // Скрыть все страницы
+                for (let i = 1; i <= this.totalPages; i++) {
+                    document.getElementById(`page${i}`).style.display = 'none';
+                }
+                
+                // Показать нужную страницу
+                document.getElementById(`page${pageNumber}`).style.display = 'block';
+                this.currentPage = pageNumber;
+
+                // Плавное появление контента
+                setTimeout(() => {
+                    const elements = document.querySelectorAll(`#page${pageNumber} .memory-text, #page${pageNumber} .old-photo, #page${pageNumber} .vintage-frame`);
+                    elements.forEach(el => {
+                        el.style.animation = 'fadeIn 1.5s ease-out';
+                    });
+                }, 100);
+            }
+
+            changePage(direction) {
+                const newPage = this.currentPage + direction;
+                if (newPage >= 1 && newPage <= this.totalPages) {
+                    this.showPage(newPage);
+                }
+            }
+
+            toggleMusic() {
+                const music = document.getElementById('backgroundMusic');
+                const button = document.getElementById('musicToggle');
+                
+                if (this.isMusicPlaying) {
+                    music.pause();
+                    button.style.opacity = '0.7';
+                } else {
+                    music.play().catch(e => console.log('Автовоспроизведение заблокировано'));
+                    button.style.opacity = '1';
+                    button.style.transform = 'scale(1.1)';
+                }
+                
+                this.isMusicPlaying = !this.isMusicPlaying;
+            }
+
+            createFloatingParticles() {
+                const particles = ['❤', '✨', '❁', '✿', '♥'];
+                const colors = ['#e8c4c4', '#d2a3a3', '#c49595', '#b38686'];
+                
+                setInterval(() => {
+                    if (Math.random() > 0.7) {
+                        const particle = document.createElement('div');
+                        particle.style.position = 'fixed';
+                        particle.style.left = Math.random() * 100 + 'vw';
+                        particle.style.top = '100vh';
+                        particle.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                        particle.style.color = colors[Math.floor(Math.random() * colors.length)];
+                        particle.style.opacity = '0';
+                        particle.style.pointerEvents = 'none';
+                        particle.style.zIndex = '1';
+                        particle.textContent = particles[Math.floor(Math.random() * particles.length)];
+                        
+                        document.body.appendChild(particle);
+                        
+                        // Анимация парящей частицы
+                        const animation = particle.animate([
+                            { transform: 'translateY(0) rotate(0deg)', opacity: 0 },
+                            { transform: `translateY(-${Math.random() * 50 + 50}vh) rotate(${Math.random() * 360}deg)`, opacity: 0.3 },
+                            { transform: `translateY(-${Math.random() * 100 + 100}vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+                        ], {
+                            duration: Math.random() * 10000 + 5000,
+                            easing: 'cubic-bezier(0.2, 0, 0.8, 1)'
+                        });
+                        
+                        animation.onfinish = () => particle.remove();
+                    }
+                }, 2000);
+            }
+        }
+
+        // Инициализация сайта когда DOM загружен
+        document.addEventListener('DOMContentLoaded', () => {
+            new VintageLoveWebsite();
+        });
+
+        // Дополнительные сложные анимации для текста
+        function animateWritingText() {
+            const texts = document.querySelectorAll('.handwriting');
+            texts.forEach(text => {
+                const originalText = text.innerHTML;
+                text.innerHTML = '';
+                
+                let i = 0;
+                const timer = setInterval(() => {
+                    if (i < originalText.length) {
+                        text.innerHTML += originalText.charAt(i);
+                        i++;
+                    } else {
+                        clearInterval(timer);
+                    }
+                }, 30);
+            });
+        }
+
+        // Запуск анимации текста при загрузке
+        window.addEventListener('load', animateWritingText);
+    </script>
+</body>
+                            </html>
